@@ -1,0 +1,74 @@
+.topo {
+  background-color:     #FF6347;
+  color: white;            
+  padding: 20px;          
+  display: flex;            
+  justify-content: space-between;
+}
+
+img {
+  display: block;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.caixa-meio {
+  background-color: white;
+  max-width: 450px;      
+  margin: 40px auto;      
+  padding: 30px;        
+  border-radius: 7px;  
+  border: 1px solid #ddd;
+   font-family: Georgia, 'Times New Roman', serif;
+}
+
+
+label {
+  display: block;      
+  margin-top: 15px;    
+  font-weight: bold;  
+   font-family: Georgia, 'Times New Roman', serif;
+}
+
+input {
+  width: 100%;        
+  padding: 10px;      
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+   font-family: Georgia, 'Times New Roman', serif;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+   font-family: Georgia, 'Times New Roman', serif;  
+}
+
+button[type="button"] {
+  background-color: white;
+  color: #f97316;
+  border: 2px solid #f97316;
+  margin-top: 12px;
+}
+
+.text{
+    font-family: Georgia, 'Times New Roman', serif;  
+}
+
+.thanks{
+     text-align: center;
+      color:    #CD853F;  
+}
+
+body {
+    background-color:   #FFFAFA;
+}
