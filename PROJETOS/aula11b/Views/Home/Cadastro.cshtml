@@ -1,0 +1,58 @@
+@model aula11b.DTO.CadastroUsuarioDTO
+
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<main class="caixa-meio">
+    <h1 class="text">Cadastro</h1>
+    <p class="text">Preencha os dados para criar sua conta.</p>
+
+    @if (TempData["Erro"] is string erro)
+    {
+        <p class="text-danger">@erro</p>
+    }
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="thanks">@sucesso</p>
+    }
+
+    <form asp-controller="Login" asp-action="Cadastrar" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <label asp-for="Nome">Nome completo</label>
+        <input asp-for="Nome" autocomplete="name" maxlength="30" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" autocomplete="email" maxlength="50" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+
+        <label asp-for="Senha">Senha (mínimo 8 caracteres)</label>
+        <input asp-for="Senha" type="password" autocomplete="new-password" minlength="8" maxlength="100" />
+        <span asp-validation-for="Senha" class="text-danger"></span>
+
+        <label asp-for="Cpf">CPF</label>
+        <input asp-for="Cpf" autocomplete="off" maxlength="14" />
+        <span asp-validation-for="Cpf" class="text-danger"></span>
+
+        <label asp-for="Telefone">Telefone</label>
+        <input asp-for="Telefone" type="tel" autocomplete="tel" maxlength="15" />
+        <span asp-validation-for="Telefone" class="text-danger"></span>
+
+        <label asp-for="Idade">Idade</label>
+        <input id="Idade" name="Idade" type="number" min="1" max="120" required />
+        <span asp-validation-for="Idade" class="text-danger"></span>
+
+        <label asp-for="Localizacao">Localização</label>
+        <input asp-for="Localizacao" autocomplete="address-level2" maxlength="70" />
+        <span asp-validation-for="Localizacao" class="text-danger"></span>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p class="text">
+            Já tem uma conta?
+            <a asp-controller="Login" asp-action="Index">Entrar</a>
+    </p>
+</main>

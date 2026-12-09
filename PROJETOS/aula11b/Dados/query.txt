@@ -1,0 +1,158 @@
+-- criação do banco
+create database Adocao;
+go
+
+use Adocao;
+go
+
+-- criação das tabelas
+create table abrigo (
+    id_abrigo          int          identity(1,1) primary key,
+    localizacao_abrigo varchar(70)  not null,
+    nome_abrigo        varchar(30)  not null
+);
+
+create table animal (
+    id_animal                 int           identity(1,1) primary key,
+    raca                      varchar(30)   not null,
+    cor_ani                   varchar(20)   not null,
+    nome_animal               varchar(50)   null,
+    idade_ani                 int           not null,
+    carteira_de_vacinacao_ani bit           not null,
+    peso_ani                  decimal(6,2)  not null,
+    tamanho_ani               decimal(6,2)  not null,
+    doenca_cronica_ani        varchar(70)   not null,
+    id_abrigo                 int           not null,
+    constraint fk_animal_abrigo foreign key (id_abrigo) references abrigo(id_abrigo)
+);
+
+create table usuario (
+    id_usuario       int          identity(1,1) primary key,
+    localizacao_usua varchar(70)  not null,
+    email            varchar(50)  not null,
+    idade_usua       int          not null,
+    nome_usua        varchar(30)  not null,
+    telefone_usua    varchar(15)  not null,
+    cpf              varchar(14)  not null,
+    senha            varchar(255) null
+);
+
+-- Em bancos já existentes, executar uma vez para adicionar a coluna:
+-- ALTER TABLE usuario ADD senha varchar(255) NULL;
+
+create table preferencias_usuario (
+    id_preferencia int           identity(1,1) primary key,
+    cor_prep       varchar(20)   null,
+    tamanho_prep   decimal(6,2)  null,
+    peso_prep      decimal(6,2)  null,
+    idade_prep     int           null,
+    id_usuario     int           not null,
+    constraint fk_preferencias_usuario foreign key (id_usuario) references usuario(id_usuario)
+);
+
+create table chat (
+    id_chat      int           identity(1,1) primary key,
+    mensagem     varchar(500)  not null,
+    remetente    varchar(10)   not null,
+    data_envio   datetime      not null default getdate(),
+    lida         bit           not null default 0,
+    id_usuario   int           not null,
+    id_abrigo    int           not null,
+    id_animal    int           null,
+    constraint fk_chat_usuario foreign key (id_usuario) references usuario(id_usuario),
+    constraint fk_chat_abrigo  foreign key (id_abrigo)  references abrigo(id_abrigo),
+    constraint fk_chat_animal  foreign key (id_animal)  references animal(id_animal)
+);
+go
+
+-- inserção de dados
+insert into abrigo (localizacao_abrigo, nome_abrigo)
+values
+('São Paulo - SP', 'Amigo Animal'),
+('Bauru - SP', 'Lar dos Bichos'),
+('Marília - SP', 'Patinhas Felizes'),
+('Campinas - SP', 'Vida Animal'),
+('Jaú - SP', 'Novo Lar'),
+('Botucatu - SP', 'Coração Animal'), 
+('São Manuel - SP', 'Amor de Patas'),
+('Avaré - SP', 'Abrigo Esperança'),
+('Agudos - SP', 'Amigos de Quatro Patas'),
+('Lençóis Paulista - SP', 'Cantinho Animal'),
+('Sorocaba - SP', 'Recanto dos Focinhos'),
+('Ribeirão Preto - SP', 'Anjos de Patas'),
+('Piracicaba - SP', 'Abrigo São Francisco'),
+('Ourinhos - SP', 'Casa do Vira-Lata'),
+('Assis - SP', 'Protetores Unidos');
+
+insert into animal (raca, cor_ani, nome_animal, idade_ani, carteira_de_vacinacao_ani, peso_ani, tamanho_ani, doenca_cronica_ani, id_abrigo)
+values
+('Labrador', 'Amarelo', 'Rex', 3, 1, 28.50, 58.00, 'Nenhuma', 1),
+('Poodle', 'Branco', 'Mel', 2, 1, 8.20, 35.00, 'Nenhuma', 2),
+('Pitbull', 'Marrom', 'Thor', 4, 1, 25.00, 50.00, 'Dermatite', 3),
+('Vira-lata', 'Preto', 'Nina', 1, 0, 12.30, 40.00, 'Nenhuma', 4),
+('Golden Retriever', 'Dourado', 'Max', 5, 1, 32.00, 60.00, 'Displasia', 5),
+('Beagle', 'Tricolor', 'Luna', 2, 1, 14.50, 38.00, 'Nenhuma', 6),
+('Shih-tzu', 'Branco e marrom', 'Bob', 3, 0, 7.80, 28.00, 'Problema respiratório', 7),
+('Bulldog', 'Branco', 'Melody', 4, 1, 22.00, 35.00, 'Nenhuma', 8),
+('Pastor Alemão', 'Preto e marrom', 'Maximus', 6, 1, 35.50, 62.00, 'Nenhuma', 9),
+('Dachshund', 'Marrom', 'Paçoca', 2, 0, 9.00, 25.00, 'Nenhuma', 10),
+('Border Collie', 'Preto e branco', 'Bolinha', 2, 1, 18.50, 52.00, 'Nenhuma', 11),
+('Vira-lata', 'Caramelo', 'Pipoca', 1, 1, 11.00, 42.00, 'Nenhuma', 12),
+('Pug', 'Abricó', 'Chico', 5, 1, 8.50, 30.00, 'Problema respiratório', 13),
+('Husky Siberiano', 'Cinza e branco', 'Neve', 3, 1, 24.00, 56.00, 'Nenhuma', 14),
+('Pinscher', 'Preto', 'Trovão', 4, 0, 3.80, 22.00, 'Nenhuma', 15);
+
+insert into usuario (localizacao_usua, email, idade_usua, nome_usua, telefone_usua, cpf)
+values
+('São Paulo - SP', 'carlos@email.com', 25, 'Carlos Silva', '(11) 98742-5631', '314.582.760-08'),
+('Bauru - SP', 'mariana@email.com', 32, 'Mariana Souza', '(14) 99135-7284', '527.194.830-70'),
+('Marília - SP', 'pedro@email.com', 28, 'Pedro Santos', '(14) 98876-5432', '681.305.920-38'),
+('Campinas - SP', 'ana@email.com', 21, 'Ana Oliveira', '(19) 98765-4323', '249.760.581-59'),
+('Jaú - SP', 'lucas@email.com', 35, 'Lucas Costa', '(14) 99765-4324', '793.416.250-26'),
+('Botucatu - SP', 'juliana@email.com', 27, 'Juliana Lima', '(14) 99654-3210', '458.027.610-84'),
+('São Manuel - SP', 'rafael@email.com', 30, 'Rafael Alves', '(14) 99876-5432', '162.839.470-60'),
+('Avaré - SP', 'beatriz@email.com', 23, 'Beatriz Rocha', '(14) 99777-1122', '936.150.820-29'),
+('Agudos - SP', 'fernando@email.com', 40, 'Fernando Melo', '(14) 99123-4567', '705.284.160-66'),
+('Lençóis Paulista - SP', 'camila@email.com', 19, 'Camila Mendes', '(14) 99234-5678', '381.692.540-52'),
+('Sorocaba - SP', 'rodrigo.lima@email.com', 29, 'Rodrigo Lima', '(15) 99812-3456', '412.859.630-11'),
+('Ribeirão Preto - SP', 'patricia.gomes@email.com', 34, 'Patrícia Gomes', '(16) 99145-6789', '589.231.470-22'),
+('Piracicaba - SP', 'thiago.martins@email.com', 26, 'Thiago Martins', '(19) 98234-5678', '634.718.920-33'),
+('Ourinhos - SP', 'leticia.ferreira@email.com', 22, 'Letícia Ferreira', '(14) 99611-2233', '745.902.180-44'),
+('Assis - SP', 'marcelo.dias@email.com', 45, 'Marcelo Dias', '(18) 99744-5566', '891.346.520-55');
+
+insert into preferencias_usuario (cor_prep, tamanho_prep, peso_prep, idade_prep, id_usuario)
+values
+('Amarelo', 58.00, 28.00, 3, 1),
+('Preto', 50.00, 25.00, 3, 2),
+('Branco', 30.00, 8.00, 2, 3),
+('Marrom', 45.00, 20.00, 4, 4),
+('Caramelo', 40.00, 15.00, 1, 5),
+('Dourado', 60.00, 30.00, 5, 6),
+('Tricolor', 35.00, 12.00, 2, 7),
+('Branco e marrom', 28.00, 8.00, 3, 8),
+('Preto e branco', 40.00, 18.00, 4, 9),
+('Cinza', 55.00, 28.00, 6, 10),
+('Preto e branco', 50.00, 20.00, 2, 11),
+('Caramelo', 45.00, 12.00, 1, 12),
+('Abricó', 30.00, 9.00, 4, 13),
+('Cinza e branco', 55.00, 25.00, 3, 14),
+('Preto', 25.00, 5.00, 3, 15);
+
+insert into chat (mensagem, remetente, data_envio, lida, id_usuario, id_abrigo, id_animal)
+values
+('Olá! Gostaria de saber se o Rex ainda está disponível para adoção.', 'Usuario', '2026-12-01 10:15:00', 1, 1, 1, 1),
+('Olá Carlos! Sim, o Rex está disponível e já está vacinado.', 'Abrigo', '2026-12-01 10:22:00', 1, 1, 1, 1),
+('Que ótimo! Posso ir visitá-lo neste sábado?', 'Usuario', '2026-12-01 10:25:00', 0, 1, 1, 1),
+('Boa tarde! A Mel se dá bem com outros cachorros pequenos?', 'Usuario', '2026-12-02 14:30:00', 1, 2, 2, 2),
+('Boa tarde Mariana! Ela é super dócil e convive muito bem com outros cães.', 'Abrigo', '2026-12-02 14:45:00', 0, 2, 2, 2),
+('Vocês pedem algum documento específico para iniciar o processo de adoção?', 'Usuario', '2026-12-03 09:10:00', 1, 4, 4, null),
+('Oi Ana! Apenas RG, CPF e um comprovante de residência atualizado.', 'Abrigo', '2026-12-03 09:30:00', 1, 4, 4, null),
+('Tenho interesse no Thor. Como funciona o tratamento da dermatite dele?', 'Usuario', '2026-12-04 16:00:00', 0, 3, 3, 3);
+go
+
+-- consultas
+select * from abrigo;
+select * from animal;
+select * from usuario;
+select * from preferencias_usuario;
+select * from chat;

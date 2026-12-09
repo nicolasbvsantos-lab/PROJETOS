@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<main class="caixa-meio">
+    <h1 class="text">Login</h1>
+
+    @if (TempData["Erro"] is string erro)
+    {
+        <p class="text-danger">@erro</p>
+    }
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="thanks">@sucesso</p>
+    }
+
+    <form asp-controller="Login" asp-action="Autenticar" method="post">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="Email" type="email" autocomplete="email" required />
+
+        <label for="login-senha">Senha</label>
+        <input id="login-senha" name="Senha" type="password" autocomplete="current-password" required />
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="text">
+        Ainda não tem conta?
+        <a asp-controller="Home" asp-action="Cadastro">Criar cadastro</a>
+    </p>
+</main>
