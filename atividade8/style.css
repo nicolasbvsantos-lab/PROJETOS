@@ -1,0 +1,110 @@
+.h1traco{
+    border-bottom: 3px double #557C3E;
+    padding-bottom: 10px;
+    width: 80%;
+}
+h1 {
+    font-family: 'Cascadia Code', monospace;
+    font-size: 40px;
+    color: #ffffff;
+    background-color: #557C3E;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    display: block;
+    width: fit-content;
+    padding: 12px 35px;
+    border-radius: 50px;
+}
+h2{
+    color: #557C3E;
+    font-size: 30px;
+    font-family: 'Cascadia Code', monospace;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+img{
+    width: 300px;
+    height: 200px;
+    margin-right: 40px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    object-fit: contain;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+a{
+    font-size: 20px;
+    color: #557C3E;
+    font-family: 'Cascadia Code', monospace;
+    font-weight: bold;
+}
+
+body{
+    background-color: #F4F7F2;
+    margin: 0;
+    padding: 20px;
+}
+
+.modelo1 {
+    text-align: left;
+    color: rgb(88, 88, 90);
+    font-weight: 200;
+    font-family: Arial;
+}
+
+.modelo2 {
+    text-align: right;
+    color: blueviolet;
+    font-weight: 600;
+    font-family: Verdana;
+}
+
+.modelo3 {
+    text-align: center;
+    color: green;
+    font-weight: 900;
+    font-family: "Monotype Corsiva";
+}
+
+.modelo4 {
+    text-align: justify;
+    color: black;
+    font-weight: 500;
+    font-family: "Times New Roman";
+    text-indent: 40px;
+}
+
+.text{
+    color: #2B2B2B;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: justify;
+    line-height: 1.6;
+}
+
+div{
+    background: #E9EED9;
+    margin: 30px 40px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(6, 3fr);
+    gap: 20px;
+    width: 90%;
+    margin: 0 auto;
+    background: transparent;
+    box-shadow: none;
+    background: #E9EED9;
+}
+
+.destaque{
+    color: #7A4419;
+    font-family: 'Cascadia Code', monospace;
+    font-weight: bold;
+}

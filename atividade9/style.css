@@ -1,0 +1,70 @@
+h1{
+    color: crimson;
+    font-size: 40px;
+    font-family:'Cascadia Code', monospace;
+    text-align: center;
+    border:2px double black;
+}
+img{
+    width: 300px;
+    height: 200px;
+    margin-right: 60px;
+    border-radius: 15px;
+    text-align: center;
+}
+a{
+    font-size: 20px;
+    color: crimson;
+    font-family:'Cascadia Code','monospace';
+    
+}
+body{
+    background-color: #BEBEBE;
+}
+.modelo1 {
+    text-align: left;
+    color: red;
+    font-weight: 200;
+    font-family: Arial;
+}
+
+.modelo2 {
+    text-align: right;
+    color: blueviolet;
+    font-weight: 600;
+    font-family: Verdana;
+}
+
+.modelo3 {
+    text-align: center;
+    color: green;
+    font-weight: 900;
+    font-family: "Monotype Corsiva";
+}
+
+.modelo4 {
+    text-align: justify;
+    color: black;
+    font-weight: 500;
+    font-family: "Times New Roman";
+    text-indent: 40px;
+}
+.text{
+    color: rgb(62, 20, 20);
+    font-size: 40px;
+    font-family:'Cascadia Code','monospace';
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: justify;
+}
+div{
+    border: 5px double  #BEBEBE;
+}
+
+.destaque{
+    color:crimson;
+    font-family: 'Cascadia Code','monospace';
+    font-weight: bold;
+    text-shadow: black;
+}
